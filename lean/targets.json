@@ -16,12 +16,12 @@
         "en": {
           "statement": "Let $a(n)$ be the integer sequence OEIS A221077, defined by the exponential generating function\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n= 1+\\sum_{k\\ge 1}\\tanh(kx)^k.\n$$\nIs the sequence of residues $a(n)\\bmod p$ purely periodic from index $1$ with $p-1$ as a period for every prime $p$? Equivalently, for every prime $p$ and every integer $n\\ge 1$, does\n$$\na(n+p-1)\\equiv a(n)\\pmod p\n$$\nhold?",
           "title": "Bala’s prime-modulus period conjecture for OEIS A221077",
-          "value": "The proposed period would determine every positive-index residue from the first $p-1$ terms."
+          "value": "The proposed period would determine every positive-index residue from the initial block, whose length is one less than the prime modulus."
         },
         "zh": {
           "statement": "设 $a(n)$ 为整数数列 OEIS A221077，其指数型生成函数为\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n= 1+\\sum_{k\\ge 1}\\tanh(kx)^k.\n$$\n问对每个素数 $p$，余数数列 $a(n)\\bmod p$ 是否从下标 $1$ 起以 $p-1$ 为周期？等价地，对每个素数 $p$ 与每个整数 $n\\ge 1$，是否有\n$$\na(n+p-1)\\equiv a(n)\\pmod p\n$$\n成立？",
           "title": "Bala 的 OEIS A221077 素数模周期猜想",
-          "value": "若猜想成立，每个正下标处的余数都可由前 $p-1$ 项确定。"
+          "value": "若猜想成立，所有正下标处的余数都由数列开头的一段确定，这一段的长度比素数模数小一。"
         }
       },
       "source": {
@@ -30,9 +30,9 @@
         ],
         "locator": "OEIS A221077, COMMENTS, Peter Bala’s comment dated June 1, 2022, beginning “Conjecture: Let p be prime.” The heading and EXAMPLE give the exponential generating function.",
         "path": "README.md",
-        "prior_credit": "Peter Bala posed the all-prime claim in the dated COMMENTS entry. The OEIS EXAMPLE lists a(1)=1 and a(2)=8. These terms give unequal residues for the proposed shift at p=2. The cited TrureTuring declaration formalizes that refutation for the double Stirling coefficient formula. The accompanying theorem bala_conjecture_odd proves the shift for every odd prime for that same formula.",
-        "revision": "8fe6b60e2276b2c43b3d2c1cade3b9e66a83f02f",
-        "sha256": "023f15b8935a5a9f42a8143b7c3385bdbff63c67d18b605c9daade1ec8cc1d92"
+        "prior_credit": "Peter Bala proposed the all-prime conjecture. The OEIS example gives one and eight at the first two positive indices. Their residues modulo two differ. Trureturing contributors formalized this refutation for the double Stirling formula and established the proposed period for every odd prime.",
+        "revision": "b58b4afca940587dc6252129b6f70a858d4e5627",
+        "sha256": "d6bbac5da0b660be010804d3dd75707e43a0018dd05eae4214df0ad88eaf48a3"
       },
       "state": "preparing",
       "target_digest": "a7c71529bffb026d2257135ad4658087905d1014d9bb5e3b033e2358249fa923"
