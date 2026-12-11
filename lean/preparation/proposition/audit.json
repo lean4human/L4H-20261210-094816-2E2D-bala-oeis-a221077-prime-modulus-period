@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The generating function has constant term one, and the Lean conditional assigns one at zero. The positive-index formula is used from index one onwards.",
+      "clause": "sequence-generating-function",
+      "conclusion": "The Lean coefficient function represents the sequence specified by the generating function through the mathematically derived finite coefficient formula, with constant term one.",
+      "definitions": "The OEIS heading and EXAMPLE define the generating function including its constant term. The fixed Library note derives formula nine through binomial and Stirling coefficient expansions, identifying every coefficient with the Lean function.",
+      "dependencies": "The source note derives the coefficient bridge in its finite formula and scope section using the binomial series and the second-kind Stirling expansion. The bridge is established in mathematical prose.",
+      "hypotheses": "The generating function has nonnegative integral coefficient indices. Each positive indexed hyperbolic tangent power starts in at least that degree, so finitely many terms contribute to each coefficient.",
+      "nonvacuity": "The source EXAMPLE explicitly supplies the initial coefficients one, one, eight and one hundred sixty, which identify a concrete sequence with positive indices.",
+      "quantifiers": "The generating function specifies a coefficient for every natural index, with nonnegative coefficient indices and positive hyperbolic tangent power indices.",
+      "scope_and_credit": "The generating function belongs to Paul D. Hanna’s OEIS sequence entry. Peter Bala proposed the modular period conjecture, and the Trureturing note supplies the derivation of the equivalent finite formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separate conditional gives one at zero. At index one the sum has exactly one term, with the factorial of zero and the power of two with exponent zero both equal to one.",
+      "clause": "coefficient-definition",
+      "conclusion": "The finite interval in Lean has lower bound one and upper bound the successor of the outer index, hence enumerates the exact inclusive summation range. Each factor and the zero-index value agree with formula nine.",
+      "definitions": "The formula uses two to the power of the outer index less the summation index, factorials of the summation index and its predecessor, and two second-kind Stirling numbers whose first arguments are the outer index and its successor.",
+      "dependencies": "The cited note derives the formula before the upstream module adopts it as definition. The module and target use the same Mathlib factorial and second-kind Stirling functions.",
+      "hypotheses": "The summation variable is at least one and at most the outer index. Consequently both natural subtractions in the exponent and factorial argument agree with ordinary nonnegative integer differences.",
+      "nonvacuity": "The sum is nonempty at every positive index. The source expansion gives a nonconstant sequence with first positive-index coefficients one and eight.",
+      "quantifiers": "The positive-index identity holds at each natural index at least one. Its inner summation index ranges over every integer from one through the outer index.",
+      "scope_and_credit": "The double Stirling representation is the derived coefficient formula recorded in the Trureturing note. Original problem attribution remains with Peter Bala’s dated comment on Hanna’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the smallest prime the shift is one, so every successive positive-index residue would have to agree. The source gives different residues at the first two positive indices.",
+      "clause": "period-convention",
+      "conclusion": "Equality after the specified positive shift at every positive index is equivalent to pure periodicity with that shift as a period. Lean states that equality directly.",
+      "definitions": "Pure periodicity beginning at index one means the initial positive-index block repeats with the proposed shift. The ordinary period convention allows any positive multiple of the least period.",
+      "dependencies": "The correspondence uses the ordinary definition of period and equality in the residue ring. Positivity of the shift follows from primality implying that the modulus is at least two.",
+      "hypotheses": "The modulus is prime and therefore at least two, guaranteeing that its predecessor is a positive shift. Each residue comparison begins at a positive index.",
+      "nonvacuity": "The smallest prime and the first positive index satisfy the stated quantifiers. The original comment also gives a repeated pattern modulo seven as an illustration.",
+      "quantifiers": "A positive shift is a period when equality of residues holds at every index from one onwards, exactly the universal natural-index quantifier in the target.",
+      "scope_and_credit": "The period convention follows Bala’s stated shift and the explicit convention in the fixed source note. The modulo seven illustration gives no separate least-period minimality condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime two and index one are included, and the counterexample compares coefficients eight and one. Index zero is outside the period assertion, consistently with the source.",
+      "clause": "universal-prime-period",
+      "conclusion": "The casts compare the coefficient at the index shifted by the predecessor of the prime and the original coefficient. Equality is the modular congruence asked in both translations.",
+      "definitions": "The sequence is the finite coefficient function matched to the exponential generating function. Its integer casts to ZMod are exactly the residue classes modulo the natural prime.",
+      "dependencies": "The target uses Mathlib and the defined coefficient function. The prior refutation specializes the identical residue equality to prime two, and coefficient definitions agree after unfolding.",
+      "hypotheses": "The hypotheses are primality and an index at least one. Every prime including two is admitted, with no odd-prime restriction or additional assumption on the sequence.",
+      "nonvacuity": "Nat.prime_two supplies a genuine prime instance and index one satisfies positivity, so the fixed upstream prime-two declaration refutes the universal statement.",
+      "quantifiers": "The original comment begins by choosing an arbitrary prime and asserts periodicity for every positive index. Lean universally quantifies the prime modulus followed by the natural index.",
+      "scope_and_credit": "Peter Bala’s complete all-prime question dated June 1, 2022 is the frozen proposition. The upstream prime-two refutation resolves its negation, while the odd-prime theorem describes the surviving range of the same claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "777c321afedef5a6064642b7d1e102dacffa6da50b1ba6b6853704e7bf0c2871",
+  "repository": "lean4human/L4H-20261210-094816-2E2D-bala-oeis-a221077-prime-modulus-period",
+  "reviewer_operation": "site-review-LPvFWv_YmC4ubfJgaU8OeUw-XYmpWiiNtjNHwhF8CPs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete OEIS A221077 heading, COMMENTS, OFFSET and EXAMPLE were independently read in the fixed HTML source. The sole conjecture is Bala’s June 1, 2022 assertion for every prime and every positive index with the prime predecessor as a period. Both translations preserve those bounds and the same generating function. The cited fixed Library note derives the coefficient formula and the Lean definition adopts exactly its factors, bounds and zero-index value. The target states the complete original proposition. The modulo seven illustration, upstream odd-prime theorem and prime-two refutation concern this one question, with no independently posed subquestion omitted.",
+  "source_digest": "d6bbac5da0b660be010804d3dd75707e43a0018dd05eae4214df0ad88eaf48a3",
+  "target_id": "proposition"
+}
