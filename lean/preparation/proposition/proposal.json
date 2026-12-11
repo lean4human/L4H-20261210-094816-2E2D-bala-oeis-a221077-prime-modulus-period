@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer sequence OEIS A221077, defined by the exponential generating function\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n= 1+\\sum_{k\\ge 1}\\tanh(kx)^k.\n$$",
+      "id": "sequence-generating-function",
+      "lean_fragment": "def oeisA221077 (n : ℕ) : ℕ :=\n  if n = 0 then 1 else\n    (Finset.Ico 1 (n + 1)).sum fun m =>\n      2 ^ (n - m) * m.factorial * (m - 1).factorial *\n        Nat.stirlingSecond n m * Nat.stirlingSecond (n + 1) m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean formulation uses $a(0)=1$ and the coefficient formula\n$$\na(n) = \\sum_{m=1}^{n}2^{n-m}\\,m!\\,(m-1)!\\,S(n,m)\\,S(n+1,m) \\qquad (n\\ge 1),\n$$\nwhere $S(n,m)$ is a Stirling number of the second kind. The cited TrureTuring source note derives this formula from the generating function.",
+      "id": "coefficient-definition",
+      "lean_fragment": "def oeisA221077 (n : ℕ) : ℕ :=\n  if n = 0 then 1 else\n    (Finset.Ico 1 (n + 1)).sum fun m =>\n      2 ^ (n - m) * m.factorial * (m - 1).factorial *\n        Nat.stirlingSecond n m * Nat.stirlingSecond (n + 1) m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A period here is a positive shift that preserves every residue from index $1$. Any positive multiple of the least period is allowed.",
+      "id": "period-convention",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → ∀ n : ℕ, 1 ≤ n →\n    ((oeisA221077 (n + (p - 1)) : ℤ) : ZMod p) =\n      ((oeisA221077 n : ℤ) : ZMod p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the sequence of residues $a(n)\\bmod p$ purely periodic from index $1$ with $p-1$ as a period for every prime $p$? Equivalently, for every prime $p$ and every integer $n\\ge 1$, does\n$$\na(n+p-1)\\equiv a(n)\\pmod p\n$$\nhold?",
+      "id": "universal-prime-period",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → ∀ n : ℕ, 1 ≤ n →\n    ((oeisA221077 (n + (p - 1)) : ℤ) : ZMod p) =\n      ((oeisA221077 n : ℤ) : ZMod p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b58b4afca940587dc6252129b6f70a858d4e5627",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the original all-prime question as a universal equality of residues, using the double Stirling coefficient formula derived from the exponential generating function. The fixed upstream refutation at the prime two applies to the entire conjecture.",
+      "credit": "Peter Bala posed the conjecture in his OEIS comment dated June 1, 2022. Paul D. Hanna contributed the sequence entry. Trureturing contributors derived the coefficient formula in prose and formalized the prime-two refutation and the odd-prime period theorem.",
+      "motivation": "This sequence of exponential generating function coefficients has striking repeating patterns modulo primes. The conjecture asks whether an initial block whose length is one less than the prime modulus determines every positive-index residue.",
+      "statement": "Let $a(n)$ be the integer sequence OEIS A221077, defined by the exponential generating function\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n= 1+\\sum_{k\\ge 1}\\tanh(kx)^k.\n$$\nIs the sequence of residues $a(n)\\bmod p$ purely periodic from index $1$ with $p-1$ as a period for every prime $p$? Equivalently, for every prime $p$ and every integer $n\\ge 1$, does\n$$\na(n+p-1)\\equiv a(n)\\pmod p\n$$\nhold?",
+      "title": "Bala’s prime-modulus period conjecture for OEIS A221077"
+    },
+    "zh": {
+      "contribution": "冻结命题采用从原指数型生成函数推导出的双斯特林数系数公式，将全素数周期猜想表示为余数的全称等式。固定上游定理在素数二处给出的反例可以否证整个猜想。",
+      "credit": "Peter Bala 于二〇二二年六月一日在 OEIS 评论栏提出猜想。Paul D. Hanna 是该数列条目的作者。Trureturing 贡献者以文字推导系数公式，并形式化证明奇素数处的周期性质以及素数二处的否证。",
+      "motivation": "这条双曲正切幂的指数型生成函数给出一个整数数列。猜想询问每个素数模数下的所有正下标余数能否由长度比该模数小一的初始区段确定。",
+      "statement": "设 $a(n)$ 为整数数列 OEIS A221077，其指数型生成函数为\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n= 1+\\sum_{k\\ge 1}\\tanh(kx)^k.\n$$\n问对每个素数 $p$，余数数列 $a(n)\\bmod p$ 是否从下标 $1$ 起以 $p-1$ 为周期？等价地，对每个素数 $p$ 与每个整数 $n\\ge 1$，是否有\n$$\na(n+p-1)\\equiv a(n)\\pmod p\n$$\n成立？",
+      "title": "Bala 的 OEIS A221077 素数模周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094816-2E2D-bala-oeis-a221077-prime-modulus-period",
+  "review_scope": {
+    "boundary_cases": "The constant coefficient is one, although periodicity starts at index one. Primality ensures a positive shift, includes the prime two, and excludes zero and one as moduli. The source gives coefficients one and eight at the first positive indices, whose residues modulo two differ.",
+    "correspondence": {
+      "conclusion": "The period claim is equality of residues of the coefficients at the original positive index and the index shifted by the prime minus one. Casting integers to ZMod expresses precisely that modular congruence.",
+      "correspondence": "The external comment, English and Chinese statements and frozen target agree on the sequence, domains, quantifiers, positive index, shift and equality. Mathematical prose in the cited note establishes the coefficient bridge. The formal target and upstream proof use the finite coefficient definition directly.",
+      "definitions": "The EXAMPLE specifies the constant term one and the sum of positive indexed hyperbolic tangent powers. Formula nine in the fixed Trureturing note derives the exponential coefficients as a double Stirling sum, including the separate constant coefficient one. The Lean function agrees factor by factor with that sum.",
+      "hypotheses": "The only restrictions on the period variables are primality of the modulus and positivity of the index. Natural indices cover all integers at least one, and natural prime moduli are exactly the positive primes in the source.",
+      "reviewer": "site-review-LPvFWv_YmC4ubfJgaU8OeUw-XYmpWiiNtjNHwhF8CPs",
+      "scope": "Bala asks a single question quantified over every prime. The prime-two refutation settles that universal assertion. The odd-prime companion and modulo seven example give evidence about the same conjecture. The source contains no separately posed subquestion.",
+      "source_statement": "The complete external question is Peter Bala’s OEIS A221077 COMMENTS entry of June 1, 2022. It asks for pure periodicity from index one modulo every prime, with the prime less one as a period. The modulo seven pattern is an illustration."
+    },
+    "dependencies": "The target imports Mathlib for natural factorials, second-kind Stirling numbers, finite interval sums, primality and residues. The fixed source note derives formula nine in mathematical prose. The upstream Lean refutation uses that same finite coefficient definition.",
+    "domains": "The coefficient function is natural-valued on all natural indices. Prime moduli are natural, and every natural index at least one is subject to the proposed period equality in the ring of integers modulo the prime.",
+    "nonvacuity": "The prime two and index one meet all hypotheses, giving a genuine counterexample. Odd primes and positive indices also meet the hypotheses, and the companion upstream theorem covers those cases.",
+    "preparer": "site-publication-b58b4afca940587dc6252129b6f70a858d4e5627",
+    "reviewer": "site-review-LPvFWv_YmC4ubfJgaU8OeUw-XYmpWiiNtjNHwhF8CPs",
+    "source_sha256": "d6bbac5da0b660be010804d3dd75707e43a0018dd05eae4214df0ad88eaf48a3",
+    "target_digest": "a7c71529bffb026d2257135ad4658087905d1014d9bb5e3b033e2358249fa923"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A221077, COMMENTS, Peter Bala’s comment dated June 1, 2022, beginning “Conjecture: Let p be prime.” The heading and EXAMPLE give the exponential generating function.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the all-prime conjecture. The OEIS example gives one and eight at the first two positive indices. Their residues modulo two differ. Trureturing contributors formalized this refutation for the double Stirling formula and established the proposed period for every odd prime.",
+    "revision": "b58b4afca940587dc6252129b6f70a858d4e5627",
+    "sha256": "d6bbac5da0b660be010804d3dd75707e43a0018dd05eae4214df0ad88eaf48a3"
+  },
+  "source_digest": "d6bbac5da0b660be010804d3dd75707e43a0018dd05eae4214df0ad88eaf48a3",
+  "sources": {
+    "README.md": {
+      "sha256": "d6bbac5da0b660be010804d3dd75707e43a0018dd05eae4214df0ad88eaf48a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The coefficient formula (9) for OEIS A221077 in the TrureTuring source note. -/\ndef oeisA221077 (n : ℕ) : ℕ :=\n  if n = 0 then 1 else\n    (Finset.Ico 1 (n + 1)).sum fun m =>\n      2 ^ (n - m) * m.factorial * (m - 1).factorial *\n        Nat.stirlingSecond n m * Nat.stirlingSecond (n + 1) m\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → ∀ n : ℕ, 1 ≤ n →\n    ((oeisA221077 (n + (p - 1)) : ℤ) : ZMod p) =\n      ((oeisA221077 n : ℤ) : ZMod p)\n",
+    "state": "preparing",
+    "target_digest": "a7c71529bffb026d2257135ad4658087905d1014d9bb5e3b033e2358249fa923"
+  },
+  "target_id": "proposition"
+}
